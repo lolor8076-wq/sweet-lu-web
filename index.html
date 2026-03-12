@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Lu | Coleccion Premium</title>
+  <meta name="description" content="Landing visual premium inspirada en una galeria editorial con paquetes, preview, testimonios y preguntas frecuentes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="age-gate" id="ageGate">
+    <div class="age-gate-card">
+      <p class="age-gate-kicker">Acceso privado</p>
+      <h2>Contenido +18</h2>
+      <p>
+        Este sitio contiene material para adultos. Al continuar confirmas que eres mayor de 18 anos
+        y que deseas acceder a contenido privado de Sweet Lu.
+      </p>
+      <div class="age-gate-actions">
+        <button class="button button-onlyfans" id="enterAgeGate" type="button">Soy mayor de 18</button>
+        <a class="button button-secondary" href="https://www.instagram.com/lecceselu__/" target="_blank" rel="noopener noreferrer">Salir</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-popup" id="promoPopup" aria-hidden="true">
+    <div class="promo-popup-card">
+      <button class="promo-popup-close" id="closePromoPopup" type="button" aria-label="Cerrar promo">&times;</button>
+      <p class="promo-popup-kicker">Promo de bienvenida</p>
+      <h2>50% OFF</h2>
+      <p class="promo-popup-copy">Solo para nuevos suscriptores que quieran entrar hoy a mi contenido privado.</p>
+      <div class="promo-popup-list">
+        <span>Oferta activa hoy</span>
+        <span>Contenido actualizado esta semana</span>
+        <span>Acceso inmediato a fotos, videos y packs</span>
+      </div>
+      <div class="promo-popup-actions">
+        <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Entrar a OnlyFans</a>
+        <button class="button button-secondary" id="dismissPromoPopup" type="button">Seguir viendo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+  <a class="floating-whatsapp" href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer" aria-label="Abrir chat de WhatsApp">
+    <span class="floating-whatsapp-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.05 4.94A9.86 9.86 0 0 0 12.03 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.74.45 3.44 1.31 4.95L2 22l5.36-1.4a9.86 9.86 0 0 0 4.67 1.19h.01c5.46 0 9.9-4.44 9.9-9.9a9.83 9.83 0 0 0-2.89-6.95Zm-7.02 15.18h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.18.83.85-3.1-.2-.32a8.18 8.18 0 0 1-1.26-4.3c0-4.52 3.68-8.2 8.21-8.2 2.19 0 4.25.85 5.8 2.4a8.15 8.15 0 0 1 2.4 5.8c0 4.53-3.68 8.21-8.2 8.21Zm4.5-6.15c-.25-.13-1.47-.72-1.7-.8-.23-.08-.4-.13-.56.12-.17.25-.64.8-.79.96-.15.17-.29.19-.54.07-.25-.13-1.04-.38-1.98-1.22-.73-.65-1.23-1.45-1.37-1.7-.14-.25-.02-.39.1-.52.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.34-.77-1.83-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.02 2.61c.13.17 1.77 2.7 4.29 3.78.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"/>
+      </svg>
+    </span>
+    <span class="floating-whatsapp-text">WhatsApp</span>
+  </a>
+
+  <div class="viewer-pill" id="viewerPill">
+    <span class="viewer-dot"></span>
+    <span id="viewerCount">29</span> personas viendo esta pagina ahora
+  </div>
+
+  <aside class="buzz-rail" aria-label="Novedades destacadas">
+    <div class="buzz-rail-track">
+      <div class="buzz-item">Promo 50% para nuevos suscriptores</div>
+      <div class="buzz-item">Contenido del mes disponible ahora</div>
+      <div class="buzz-item">Nuevas fotos exclusivas esta semana</div>
+      <div class="buzz-item">Pack Premium con acceso inmediato</div>
+      <div class="buzz-item">Atencion directa por WhatsApp</div>
+      <div class="buzz-item">Promo 50% para nuevos suscriptores</div>
+      <div class="buzz-item">Contenido del mes disponible ahora</div>
+      <div class="buzz-item">Nuevas fotos exclusivas esta semana</div>
+      <div class="buzz-item">Pack Premium con acceso inmediato</div>
+      <div class="buzz-item">Atencion directa por WhatsApp</div>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">SL</span>
+      <span class="brand-text">Sweet Lu</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre-mi">Sobre Mi</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-cta" href="#contacto">
+      <span class="header-cta-text">Contactar</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-backdrop"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow">
+          <span class="eyebrow-icon">&#9671;</span>
+          Coleccion visual premium
+        </p>
+        <div class="adult-badge">+18 contenido privado</div>
+        <div class="hero-status-row">
+          <span>Actualizado hoy</span>
+          <span>Nuevo contenido esta semana</span>
+        </div>
+        <h1>Sweet Lu</h1>
+        <p class="hero-copy">
+          Acceso privado a mis fotos y videos exclusivos, sets personales y material que no publico en redes.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#galeria">Ver contenido</a>
+          <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Entrar a OnlyFans</a>
+          <a class="button button-secondary" href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+        </div>
+        <div class="hero-secondary-links">
+          <a href="#onlyfans-info">Tarifas</a>
+          <a href="https://www.instagram.com/lecceselu__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/RobertoLol70176" target="_blank" rel="noopener noreferrer">Twitter X</a>
+        </div>
+      </div>
+      <div class="hero-orbit hero-orbit-one"></div>
+      <div class="hero-orbit hero-orbit-two"></div>
+      <a class="scroll-cue" href="#galeria" aria-label="Bajar a la galeria">
+        <span></span>
+      </a>
+    </section>
+
+    <section class="section section-tight reveal">
+      <div class="unlock-banner">
+        <span class="unlock-icon">&#8993;</span>
+        Desbloquea la experiencia completa con acceso premium por paquete
+      </div>
+    </section>
+
+    <section class="section launch-section reveal" id="lanzamiento">
+      <div class="launch-grid">
+        <article class="launch-card launch-card-primary">
+          <p class="launch-label">Nueva creadora</p>
+          <h2>Promo de bienvenida para primeros suscriptores</h2>
+          <p>
+            Estoy arrancando esta etapa, asi que deje precios mas accesibles para que mis primeros seguidores
+            puedan entrar ahora y aprovechar el mejor valor.
+          </p>
+          <div class="launch-actions">
+            <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Entrar con promo</a>
+            <a class="button button-secondary" href="#onlyfans-info">Ver lista completa</a>
+          </div>
+        </article>
+
+        <article class="launch-card launch-card-timer">
+          <p class="launch-label">Oferta activa</p>
+          <div class="launch-timer" id="launchTimer">
+            <div class="launch-time-box">
+              <strong id="timerDays">03</strong>
+              <span>Dias</span>
+            </div>
+            <div class="launch-time-box">
+              <strong id="timerHours">12</strong>
+              <span>Horas</span>
+            </div>
+            <div class="launch-time-box">
+              <strong id="timerMinutes">00</strong>
+              <span>Min</span>
+            </div>
+          </div>
+          <p class="launch-small">50% OFF en la suscripcion del primer mes.</p>
+        </article>
+
+        <article class="launch-card launch-card-week">
+          <p class="launch-label">Que recibes esta semana</p>
+          <ul class="launch-week-list">
+            <li>Fotos nuevas y sets exclusivos</li>
+            <li>Contenido en lenceria y material premium</li>
+            <li>Respuesta por privado para pedidos especiales</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galeria">
+      <div class="section-heading reveal">
+        <p class="pill-label">Preview de OnlyFans</p>
+        <h2>Contenido de OnlyFans</h2>
+        <p>Preview del contenido que encontraras dentro: acceso privado, sets personales y material que no publico en redes.</p>
+        <div class="section-actions">
+          <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Ir a OnlyFans</a>
+          <a class="button button-secondary" href="#onlyfans-info">Ver tarifas</a>
+        </div>
+        <div class="preview-selling-points">
+          <span>+100 fotos exclusivas</span>
+          <span>+videos privados</span>
+          <span>+contenido nuevo cada semana</span>
+        </div>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="preview-card reveal preview-a">
+          <img class="preview-image" src="WhatsApp Image 2026-03-11 at 22.25.12.jpeg" alt="Preview premium 1 de Sweet Lu">
+          <div class="preview-badges">
+            <span>Premium</span>
+            <span>Editorial</span>
+          </div>
+          <div class="preview-lock">Acceso Privado</div>
+          <div class="preview-footer">Sesion Aurora</div>
+        </article>
+
+        <article class="preview-card reveal preview-b">
+          <img class="preview-image" src="WhatsApp Image 2026-03-11 at 22.25.20.jpeg" alt="Preview premium 2 de Sweet Lu">
+          <div class="preview-badges">
+            <span>Premium</span>
+            <span>Neon</span>
+          </div>
+          <div class="preview-lock">Contenido Curado</div>
+          <div class="preview-footer">Midnight Set</div>
+        </article>
+
+        <article class="preview-card reveal preview-c">
+          <img class="preview-image" src="WhatsApp Image 2026-03-11 at 22.28.27.jpeg" alt="Preview premium 3 de Sweet Lu">
+          <div class="preview-badges">
+            <span>Premium</span>
+            <span>Studio</span>
+          </div>
+          <div class="preview-lock">Vista Bloqueada</div>
+          <div class="preview-footer">Blue Velvet</div>
+        </article>
+
+        <article class="preview-card reveal preview-d">
+          <img class="preview-image" src="WhatsApp Image 2026-03-11 at 22.28.27 (1).jpeg" alt="Preview premium 4 de Sweet Lu">
+          <div class="preview-badges">
+            <span>Premium</span>
+            <span>Glow</span>
+          </div>
+          <div class="preview-lock">Solo miembros</div>
+          <div class="preview-footer">Rose Hour</div>
+        </article>
+      </div>
+
+      <div class="onlyfans-card reveal" id="onlyfans-info">
+        <div class="onlyfans-headline">
+        <div class="onlyfans-copy">
+          <p class="onlyfans-kicker">Acceso premium</p>
+          <h3>Bienvenido al contenido exclusivo de Sweet Lu</h3>
+          <p>
+            Si llegaste hasta aqui es porque quieres ver el lado mas exclusivo de Sweet Lu.
+            Aqui tienes un resumen ordenado de suscripcion, contenido disponible y extras personalizados.
+          </p>
+          <p class="onlyfans-note">Precios de bienvenida pensados para una etapa inicial y para sumar primeros suscriptores.</p>
+        </div>
+
+          <div class="onlyfans-promo-card">
+            <p class="onlyfans-promo-label">Promo de inicio</p>
+            <strong>50% OFF</strong>
+            <span>Primer mes de suscripcion</span>
+            <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Activar promo</a>
+          </div>
+        </div>
+
+        <div class="onlyfans-highlight">
+          <span class="onlyfans-highlight-kicker">Acceso completo a mi contenido privado</span>
+          <span>Suscripcion mensual</span>
+          <strong>$5.99 USD</strong>
+          <p>Descuento del 50% el primer mes para nuevos suscriptores.</p>
+          <p class="onlyfans-highlight-note">Cancelas cuando quieras.</p>
+          <button class="button button-onlyfans onlyfans-subscribe-button" id="toggleSubscriberInfo" type="button">Ver contenido del mes</button>
+          <div class="subscriber-panel" id="subscriberPanel">
+            <p class="subscriber-panel-title">Contenido exclusivo para suscriptores del mes</p>
+            <div class="subscriber-panel-block">
+              <h4>Contenido disponible</h4>
+              <ul>
+                <li>Set de 5 fotos exclusivas</li>
+                <li>Set de 10 fotos</li>
+                <li>Fotos especiales</li>
+              </ul>
+            </div>
+            <div class="subscriber-panel-block">
+              <h4>Videos exclusivos</h4>
+              <ul>
+                <li>Video corto</li>
+                <li>Video medio</li>
+                <li>Video personalizado</li>
+              </ul>
+            </div>
+            <div class="subscriber-panel-block">
+              <h4>Contenido personalizado</h4>
+              <ul>
+                <li>Foto con tu nombre</li>
+                <li>Saludo en video</li>
+                <li>Acceso prioritario a pedidos especiales</li>
+              </ul>
+            </div>
+            <a class="button button-onlyfans subscriber-panel-cta" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Acceder al contenido</a>
+          </div>
+          <button class="button button-secondary onlyfans-categories-button" id="toggleCategoriesPanel" type="button">Categorias</button>
+          <div class="categories-panel" id="categoriesPanel">
+            <p class="categories-panel-title">Promos por categoria</p>
+            <div class="categories-grid">
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Universitaria%20%2B18%20a%203%20USD." target="_blank" rel="noopener noreferrer">Universitaria +18 - 3 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Amiga%20a%204%20USD." target="_blank" rel="noopener noreferrer">Amiga - 4 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Profesora%20a%204%20USD." target="_blank" rel="noopener noreferrer">Profesora - 4 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Companera%20de%20cuarto%20a%205%20USD." target="_blank" rel="noopener noreferrer">Companera de cuarto - 5 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Ejecutiva%20a%205%20USD." target="_blank" rel="noopener noreferrer">Ejecutiva - 5 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Fitness%20a%205%20USD." target="_blank" rel="noopener noreferrer">Fitness - 5 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Lenceria%20premium%20a%206%20USD." target="_blank" rel="noopener noreferrer">Lenceria premium - 6 USD</a>
+              <a class="category-link" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20esta%20promo%20de%20la%20categoria%20Nocturna%20a%205%20USD." target="_blank" rel="noopener noreferrer">Nocturna - 5 USD</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="onlyfans-grid">
+          <article class="onlyfans-list">
+            <div class="onlyfans-list-top">
+              <span class="onlyfans-list-icon">P</span>
+              <h4>Contenido disponible</h4>
+            </div>
+            <ul>
+              <li>Set de 5 fotos exclusivas - $3</li>
+              <li>Set de 10 fotos exclusivas - $5</li>
+              <li>Fotos especiales en lenceria - $4</li>
+            </ul>
+          </article>
+
+          <article class="onlyfans-list">
+            <div class="onlyfans-list-top">
+              <span class="onlyfans-list-icon">V</span>
+              <h4>Videos exclusivos</h4>
+            </div>
+            <ul>
+              <li>Video corto (1-2 min) - $6</li>
+              <li>Video medio (3-5 min) - $10</li>
+              <li>Video personalizado - $18 a $25</li>
+            </ul>
+          </article>
+
+          <article class="onlyfans-list">
+            <div class="onlyfans-list-top">
+              <span class="onlyfans-list-icon">C</span>
+              <h4>Contenido personalizado</h4>
+            </div>
+            <ul>
+              <li>Foto con tu nombre - $6</li>
+              <li>Saludo en video - $8</li>
+              <li>Video personalizado especial - $15 a $25</li>
+            </ul>
+          </article>
+
+          <article class="onlyfans-list">
+            <div class="onlyfans-list-top">
+              <span class="onlyfans-list-icon">E</span>
+              <h4>Extras</h4>
+            </div>
+            <ul>
+              <li>Polaroid digital exclusiva - $4</li>
+              <li>Pack sorpresa - $7</li>
+              <li>Consultas por pedido especial por mensaje privado</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="onlyfans-footer">
+          <p>Todo el contenido es exclusivo y no se publica en redes.</p>
+          <div class="hero-actions">
+            <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Acceder a OnlyFans</a>
+            <a class="button button-secondary" href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer">Pedir contenido por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section profile-section" id="conoceme">
+      <div class="profile-showcase reveal">
+        <div class="profile-photo-wrap">
+          <img class="profile-photo" src="XDSE6037.JPG" alt="Foto visible de Sweet Lu">
+          <div class="profile-photo-badge">Sweet Lu</div>
+        </div>
+        <div class="profile-copy">
+          <p class="pill-label">Conoceme</p>
+          <h2>Asi soy yo</h2>
+          <p>
+            Quise dejar una parte mas personal y visible para que sepas quien esta detras del contenido.
+            Esta pagina no es solo una galeria, tambien es una forma de conectar mas directo conmigo.
+          </p>
+          <div class="profile-points">
+            <span>Contenido exclusivo</span>
+            <span>Atencion por privado</span>
+            <span>Promo de bienvenida</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Ver mi perfil</a>
+            <a class="button button-secondary" href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer">Hablar conmigo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre-mi">
+      <div class="section-heading reveal">
+        <p class="pill-label">Sobre Mi</p>
+        <h2>Una propuesta visual con identidad</h2>
+        <p>
+          La idea es combinar cercania, direccion artistica y una presentacion cuidada para que cada pieza
+          se sienta coherente con una marca personal premium.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <span class="feature-icon">&#10022;</span>
+          <h3>Actualizaciones frecuentes</h3>
+          <p>Material nuevo organizado por colecciones y pensado para mantener interes constante.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon">&#9825;</span>
+          <h3>Atencion personalizada</h3>
+          <p>Contacto mas cercano para resolver dudas o orientar el acceso ideal segun cada paquete.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon">&#10023;</span>
+          <h3>Sets curados</h3>
+          <p>Preview, narrativa visual y una presentacion mas cuidada que una landing generica.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span class="feature-icon">&#9889;</span>
+          <h3>Calidad consistente</h3>
+          <p>Diseno responsive, cards destacadas y una estructura lista para reemplazar con tus fotos reales.</p>
+        </article>
+      </div>
+
+      <div class="manifesto-card reveal">
+        <h3>Por que elegir esta presentacion</h3>
+        <p>
+          El foco no esta solo en vender un acceso, sino en construir una pagina que se vea premium,
+          con jerarquia visual clara, atmosfera fuerte y secciones que conviertan mejor en desktop y mobile.
+        </p>
+      </div>
+    </section>
+
+    <section class="section testimonials-section" id="testimonios">
+      <div class="section-heading reveal">
+        <p class="pill-label">Resenas</p>
+        <h2>Lo que dicen mis fans</h2>
+        <p>Opiniones cortas y directas de seguidores que entraron por la promo inicial y se quedaron por el contenido.</p>
+      </div>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <span class="quote-mark">&rdquo;</span>
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p>
+            "Entre por curiosidad y me quede por el contenido. Muy buenas fotos y todo mucho mejor de lo que esperaba."
+          </p>
+          <footer>
+            <strong>Suscriptor VIP</strong>
+            <span>Usuario verificado</span>
+          </footer>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <span class="quote-mark">&rdquo;</span>
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p>
+            "El mejor contenido que vi en bastante tiempo. Las fotos estan buenisimas y se nota que sube material cuidado."
+          </p>
+          <footer>
+            <strong>Fan desde 2024</strong>
+            <span>Suscriptor activo</span>
+          </footer>
+        </article>
+
+        <article class="testimonial-card reveal">
+          <div class="testimonial-top">
+            <span class="quote-mark">&rdquo;</span>
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </div>
+          <p>
+            "Me gusto mucho el contenido personalizado. Para mi tiene de las mejores fotos y ademas responde rapido."
+          </p>
+          <footer>
+            <strong>Usuario verificado</strong>
+            <span>Suscriptor VIP</span>
+          </footer>
+        </article>
+      </div>
+
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <strong>50+</strong>
+          <span>Primeros fans</span>
+        </div>
+        <div class="stat-item">
+          <strong>120+</strong>
+          <span>Fotos y clips</span>
+        </div>
+        <div class="stat-item">
+          <strong>4.9</strong>
+          <span>Calificacion media</span>
+        </div>
+        <div class="stat-item">
+          <strong>24/7</strong>
+          <span>Atencion</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing-section" id="paquetes">
+      <div class="section-heading reveal">
+        <p class="pill-label">Paquetes exclusivos</p>
+        <h2>Paquetes Exclusivos</h2>
+        <p>Opciones pensadas para distintos niveles de acceso, desde un primer vistazo hasta una experiencia mucho mas completa y cercana.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card price-basic reveal">
+          <div class="price-package-badge">Basico</div>
+          <h3>Paquete Basico</h3>
+          <p class="price-copy">Ideal para conocer mi contenido</p>
+          <div class="price"><span>$3.99</span> USD</div>
+          <ul>
+            <li>5 fotos exclusivas HD</li>
+            <li>Selfies privadas</li>
+            <li>Fotos que no publico en redes</li>
+            <li>Acceso inmediato al pack</li>
+          </ul>
+          <a class="button button-primary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20Paquete%20Basico%20por%203.99%20USD." target="_blank" rel="noopener noreferrer">Solicitar acceso</a>
+        </article>
+
+        <article class="price-card price-premium featured reveal">
+          <div class="price-tag">Mas vendido</div>
+          <div class="price-package-badge">Premium</div>
+          <h3>Paquete Premium</h3>
+          <p class="price-copy">Mas contenido y material exclusivo</p>
+          <div class="price"><span>$6.99</span> USD</div>
+          <ul>
+            <li>10 fotos exclusivas HD</li>
+            <li>1 video exclusivo</li>
+            <li>Fotos detras de escena</li>
+            <li>Contenido especial que no subo al perfil</li>
+          </ul>
+          <a class="button button-primary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20Paquete%20Premium%20por%206.99%20USD." target="_blank" rel="noopener noreferrer">Solicitar acceso</a>
+        </article>
+
+        <article class="price-card price-vip reveal">
+          <div class="price-tag alt">Popular</div>
+          <div class="price-package-badge">VIP</div>
+          <h3>Paquete VIP</h3>
+          <p class="price-copy">Acceso especial para fans</p>
+          <div class="price"><span>$9.99</span> USD</div>
+          <ul>
+            <li>15 fotos exclusivas HD</li>
+            <li>2 videos privados</li>
+            <li>Acceso a contenido VIP del mes</li>
+            <li>1 mes de contenido VIP gratis</li>
+          </ul>
+          <a class="button button-primary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20Paquete%20VIP%20por%209.99%20USD." target="_blank" rel="noopener noreferrer">Solicitar acceso</a>
+        </article>
+
+        <article class="price-card price-vip-premium reveal">
+          <div class="price-package-badge">VIP Premium</div>
+          <h3>Paquete VIP Premium</h3>
+          <p class="price-copy">Experiencia mas cercana</p>
+          <div class="price"><span>$14.99</span> USD</div>
+          <ul>
+            <li>20 fotos exclusivas HD</li>
+            <li>3 videos exclusivos</li>
+            <li>Contenido anticipado</li>
+            <li>Prioridad en mensajes</li>
+            <li>Contenido VIP especial</li>
+          </ul>
+          <a class="button button-primary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20Paquete%20VIP%20Premium%20por%2014.99%20USD." target="_blank" rel="noopener noreferrer">Solicitar acceso</a>
+        </article>
+
+        <article class="price-card price-deluxe reveal">
+          <div class="price-package-badge">Deluxe</div>
+          <h3>Paquete Deluxe</h3>
+          <p class="price-copy">El pack mas completo</p>
+          <div class="price"><span>$19.99</span> USD</div>
+          <ul>
+            <li>25 fotos exclusivas HD</li>
+            <li>4 videos exclusivos</li>
+            <li>Contenido VIP especial</li>
+            <li>Foto personalizada con tu nombre</li>
+            <li>Acceso a contenido especial del mes</li>
+          </ul>
+          <a class="button button-primary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20solicitar%20acceso%20al%20Pack%20Deluxe%20por%2019.99%20USD." target="_blank" rel="noopener noreferrer">Solicitar acceso</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section popular-section" id="popular">
+      <div class="section-heading reveal">
+        <p class="pill-label">Contenido mas popular</p>
+        <h2>Lo que mas estan pidiendo ahora</h2>
+        <p>Si quieres ir directo a lo mas buscado, estas son las opciones que mas llaman la atencion entre mis seguidores.</p>
+      </div>
+
+      <div class="popular-grid">
+        <article class="popular-card reveal">
+          <p class="popular-kicker">Set mas vendido</p>
+          <h3>Midnight Lingerie</h3>
+          <p>Fotos exclusivas con una linea mas elegante, oscura y privada.</p>
+          <a class="button button-secondary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20mas%20info%20sobre%20el%20set%20Midnight%20Lingerie." target="_blank" rel="noopener noreferrer">Pedir este set</a>
+        </article>
+        <article class="popular-card reveal">
+          <p class="popular-kicker">Video favorito</p>
+          <h3>Private Mirror</h3>
+          <p>Uno de los videos mas pedidos por el estilo cercano y la atmósfera privada.</p>
+          <a class="button button-secondary" href="https://wa.me/5491156208134?text=Hola%2C%20quiero%20mas%20info%20sobre%20el%20video%20Private%20Mirror." target="_blank" rel="noopener noreferrer">Pedir este video</a>
+        </article>
+        <article class="popular-card reveal">
+          <p class="popular-kicker">Pack recomendado</p>
+          <h3>VIP Pack</h3>
+          <p>La mejor opcion si quieres combinar fotos, videos y acceso a contenido del mes.</p>
+          <a class="button button-onlyfans" href="#paquetes">Ver pack recomendado</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="section-heading reveal">
+        <p class="pill-label">Preguntas Frecuentes</p>
+        <h2>Tienes dudas?</h2>
+        <p>Dejo una base lista para responder las preguntas mas comunes sin que el usuario tenga que salir de la pagina.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Como funciona el proceso de compra?</summary>
+          <p>El visitante elige un paquete, toca el CTA y pasa al canal de contacto o pago que quieras configurar despues.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Cuanto tiempo tengo acceso al contenido?</summary>
+          <p>Ahora esta maquetado como acceso inmediato. Si quieres, luego lo adapto a membresia mensual o compra unica.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Puedo reemplazar estos previews por fotos reales?</summary>
+          <p>Si. La grilla ya queda preparada para meter imagenes reales locales o remotas sin rehacer la pagina.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>La pagina funciona bien en celular?</summary>
+          <p>Si. La estructura se adapto para mobile con cards apiladas, tipografia escalable y CTAs mas grandes.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Se puede conectar con WhatsApp o una pasarela real?</summary>
+          <p>Si. Ahora los botones apuntan a la seccion de contacto, pero puedo dejarte enlaces reales en el siguiente paso.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="contacto">
+      <div class="cta-card reveal">
+        <p class="cta-overline">Acceso directo</p>
+        <h2>Accede ahora a mi contenido privado</h2>
+        <p>
+          Fotos exclusivas, videos privados y contenido que no veras en redes. Aprovecha la promo de bienvenida y entra hoy.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-onlyfans" href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">Entrar a OnlyFans</a>
+          <a class="button button-primary" href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h3>Sweet Lu</h3>
+      <p>Landing premium inspirada en tus referencias visuales, preparada para recibir contenido real.</p>
+    </div>
+    <div>
+      <h4>Enlaces Rapidos</h4>
+      <a href="#paquetes">Tienda</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#sobre-mi">Sobre Mi</a>
+    </div>
+    <div>
+      <h4>Sigueme</h4>
+      <a href="https://www.instagram.com/lecceselu__/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://onlyfans.com/sweetlux" target="_blank" rel="noopener noreferrer">OnlyFans</a>
+      <a href="https://x.com/RobertoLol70176" target="_blank" rel="noopener noreferrer">Twitter X</a>
+      <a href="https://wa.me/5491156208134" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
